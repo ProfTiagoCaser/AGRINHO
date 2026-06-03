@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colheita de Milho Sustentável</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Colheita de Milho Sustentável</h1>
+    <p>Produzir alimentos com responsabilidade ambiental, social e econômica.</p>
+  </header>
+
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#praticas">Práticas</a>
+    <a href="#beneficios">Benefícios</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+
+  <main>
+    <section id="sobre" class="card">
+      <h2>O que é colheita sustentável?</h2>
+      <p>
+        A colheita de milho sustentável busca reduzir impactos ambientais,
+        preservar o solo, economizar água, diminuir desperdícios e valorizar
+        o trabalho no campo.
+      </p>
+    </section>
+
+    <section id="praticas" class="card">
+      <h2>Práticas sustentáveis</h2>
+
+      <div class="grid">
+        <div>
+          <h3>🌱 Preservação do solo</h3>
+          <p>Uso de rotação de culturas, cobertura vegetal e redução da erosão.</p>
+        </div>
+
+        <div>
+          <h3>💧 Uso consciente da água</h3>
+          <p>Irrigação planejada e reaproveitamento de recursos naturais.</p>
+        </div>
+
+        <div>
+          <h3>🚜 Tecnologia no campo</h3>
+          <p>Máquinas reguladas ajudam a reduzir perdas durante a colheita.</p>
+        </div>
+
+        <div>
+          <h3>♻️ Menos desperdício</h3>
+          <p>Armazenamento adequado evita perdas de grãos após a colheita.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios" class="card">
+      <h2>Benefícios para a sociedade</h2>
+      <ul>
+        <li>Maior proteção ao meio ambiente.</li>
+        <li>Melhor aproveitamento da produção.</li>
+        <li>Valorização da agricultura familiar.</li>
+        <li>Redução de desperdícios e custos.</li>
+        <li>Produção de alimentos com responsabilidade.</li>
+      </ul>
+
+      <button onclick="mostrarMensagem()">Clique para ver uma mensagem</button>
+      <p id="mensagem"></p>
+    </section>
+
+    <section id="quiz" class="card">
+      <h2>Quiz rápido</h2>
+      <p>Qual prática ajuda a preservar o solo?</p>
+
+      <button onclick="responderQuiz('errado')">Queimar toda a palha</button>
+      <button onclick="responderQuiz('certo')">Fazer rotação de culturas</button>
+      <button onclick="responderQuiz('errado')">Desperdiçar água</button>
+
+      <p id="resposta"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Trabalho escolar — Desenvolvimento Web</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #f1f8e9, #fffde7);
+  color: #263238;
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(135deg, #2e7d32, #f9a825);
+  color: white;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+header h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+nav {
+  background-color: #1b5e20;
+  text-align: center;
+  padding: 12px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #ffeb3b;
+}
+
+main {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.card {
+  background-color: white;
+  margin-bottom: 25px;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.card h2 {
+  color: #2e7d32;
+  margin-bottom: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.grid div {
+  background-color: #f1f8e9;
+  padding: 18px;
+  border-left: 6px solid #f9a825;
+  border-radius: 10px;
+}
+
+ul {
+  margin-left: 25px;
+  margin-bottom: 20px;
+}
+
+button {
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  margin: 8px 5px 8px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #f9a825;
+  color: #263238;
+}
+
+#mensagem,
+#resposta {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+footer {
+  background-color: #1b5e20;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 28px;
+  }
+
+  nav a {
+    display: block;
+    margin: 8px 0;
+  }
+function mostrarMensagem() {
+  const mensagem = document.getElementById("mensagem");
+
+  mensagem.innerText =
+    "A colheita sustentável ajuda a proteger o solo, reduzir desperdícios e garantir alimentos para o futuro.";
+}
+
+function responderQuiz(resposta) {
+  const resultado = document.getElementById("resposta");
+
+  if (resposta === "certo") {
+    resultado.innerText = "Correto! A rotação de culturas ajuda a preservar o solo.";
+    resultado.style.color = "green";
+  } else {
+    resultado.innerText = "Resposta incorreta. Pense em uma prática que protege o solo.";
+    resultado.style.color = "red";
+  }
+}
